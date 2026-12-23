@@ -89,4 +89,11 @@ assert(resolve("12.0").version == "12.0.0-preview.1", "12.0 has only previews")
 -- latest skips every preview while a stable release is listed.
 assert(resolve("latest").version == "11.0.0", "latest must skip the 12.0 and 11.0.1 previews")
 
+local available = plugin:Available({})
+assert(available[1].version == resolve("latest").version, "the CLI selects the first Available version")
+assert(available[2].version == "11.0.0-runtime")
+assert(available[3].version == "11.0.0-aspnetcore")
+assert(available[4].version == "12.0.0-preview.1")
+assert(#available == 9, "preview variants must remain available")
+
 print("PASS: partial versions and latest prefer the newest stable release")
